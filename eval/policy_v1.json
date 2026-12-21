@@ -1,0 +1,8 @@
+{
+  "id": "gate-v1",
+  "min_accuracy": 0.80,
+  "min_class_recall": 0.50,
+  "required_invalid_rejection": 1.0,
+  "examples_per_class": 4,
+  "invalid_cases": 4
+}

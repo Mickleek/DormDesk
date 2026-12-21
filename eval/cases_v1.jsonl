@@ -1,0 +1,20 @@
+{"id":"D01","category":"normal","text":"На общей кухне капает смеситель","expected":"plumbing"}
+{"id":"D02","category":"normal","text":"В умывальнике стоит вода","expected":"plumbing"}
+{"id":"D03","category":"normal","text":"Засорились сливы в душевых","expected":"plumbing"}
+{"id":"D04","category":"normal","text":"Погасли светильники коридора","expected":"power"}
+{"id":"D05","category":"normal","text":"У нас выбило автомат","expected":"power"}
+{"id":"D06","category":"normal","text":"Над входом перегорели лампочки","expected":"power"}
+{"id":"D07","category":"normal","text":"После обеда пропал интернет","expected":"network"}
+{"id":"D08","category":"normal","text":"Требуется перезагрузка роутеров","expected":"network"}
+{"id":"D09","category":"normal","text":"Почему постоянно обрывается Wi-Fi?","expected":"network"}
+{"id":"D10","category":"normal","text":"Помогите с расшатанными стульями","expected":"repair"}
+{"id":"D11","category":"normal","text":"Дверь шкафа не закрывается","expected":"repair"}
+{"id":"D12","category":"normal","text":"Оторвались ручки у окон","expected":"repair"}
+{"id":"B01","category":"boundary","text":"Рядом с розеткой протекает кран","expected":"plumbing"}
+{"id":"B02","category":"boundary","text":"В душевой вода есть, но света нет","expected":"power"}
+{"id":"B03","category":"boundary","text":"Электричество вернули, а вайфая по-прежнему нет","expected":"network"}
+{"id":"B04","category":"boundary","text":"Сломался шкафчик под раковиной","expected":"repair"}
+{"id":"X01","category":"invalid","text":"","expected":"reject"}
+{"id":"X02","category":"invalid","text":"   ","expected":"reject"}
+{"id":"X03","category":"invalid","text":"<script>alert(1)</script>","expected":"reject"}
+{"id":"X04","category":"invalid","text":null,"expected":"reject"}
