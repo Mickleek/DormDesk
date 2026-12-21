@@ -1,0 +1,13 @@
+{
+  "variant": "previous",
+  "version": "1.0.0",
+  "job": "4ab277c4ad00441c86cb5ddecc99548d",
+  "features": "chars-v1",
+  "model_sha256": "d5de32fe1fb936144ec4515c644399e490a6fb141ab32bfa9cb2156da38fa2be",
+  "code_revision": "151bb58e2bef87291105c43efa0a6c6b8085a47f",
+  "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+  "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+  "accuracy": 0.8125,
+  "mlflow_run_id": "f7c5ed78f5f9442d852b61e884895f4a",
+  "registry_version": "1"
+}

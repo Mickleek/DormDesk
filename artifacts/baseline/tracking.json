@@ -1,0 +1,62 @@
+{
+  "experiment": "DormDesk-routing-v1",
+  "experiment_id": "1",
+  "run_id": "3d18f7d921ce43da850a180d0a41b4b2",
+  "status": "FINISHED",
+  "registry": null,
+  "registry_version": null,
+  "alias": null,
+  "reload_verified": false,
+  "tags": {
+    "job": "ebf902ea32474d20b2ec2840d7f3216e",
+    "variant": "baseline",
+    "code_revision": "151bb58e2bef87291105c43efa0a6c6b8085a47f",
+    "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+    "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+    "policy_sha256": "bd90f5c9930da1ea1685845e9b9919a3704a6f3509358aa8816eb133d236366d",
+    "model_sha256": "59c3d36bc0dbcfdda9609bc76a2ee372ab075e6b8e20b39f9e0f2a53127d3fff",
+    "gate": "BLOCK",
+    "mlflow.source.git.commit": "151bb58e2bef87291105c43efa0a6c6b8085a47f",
+    "mlflow.user": "dormdesk",
+    "mlflow.source.name": "pipeline"
+  },
+  "params": {
+    "version": "0.1.0",
+    "features": "words-v1",
+    "analyzer": "word",
+    "ngram_range": "[1, 1]",
+    "C": "1.0",
+    "seed": "42",
+    "solver": "lbfgs",
+    "max_iter": "600",
+    "sublinear_tf": "True",
+    "norm": "l2",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.5.2",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "threadpoolctl": "3.6.0",
+    "python": "3.13.5",
+    "mlflow": "2.22.2",
+    "normalization": "text-v1",
+    "train": "train_v1.csv",
+    "eval": "cases_v1.jsonl",
+    "command": "python -m pipeline all --track",
+    "min_accuracy": "0.8"
+  },
+  "metrics": {
+    "accuracy": 0.5,
+    "macro_f1": 0.4928571428571428,
+    "min_recall": 0.25,
+    "invalid_rejection": 1.0,
+    "gate_passed": 0.0,
+    "bytes": 6962.0,
+    "features": 203.0
+  },
+  "artifacts": [
+    "evaluation",
+    "model",
+    "native"
+  ],
+  "report_sha256": "507b6892cb11d63bbc3a5a2d7c23b2a9270b2915a5ca58796a92e937092d018c"
+}

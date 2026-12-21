@@ -1,0 +1,13 @@
+{
+  "variant": "candidate",
+  "version": "1.1.0",
+  "job": "5e8861d09a4c4c23a2291b1ba566755f",
+  "features": "chars-v2",
+  "model_sha256": "d96e4efb4328371dcdb7668b6bfc9c5b801f3cd8e7cd205a6b1ca11893c2a566",
+  "code_revision": "151bb58e2bef87291105c43efa0a6c6b8085a47f",
+  "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+  "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+  "accuracy": 0.8125,
+  "mlflow_run_id": "858bdee0254841ec94619775814c3b27",
+  "registry_version": "2"
+}

@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": {
+    "accuracy": true,
+    "recall": true,
+    "invalid": true
+  },
+  "policy": {
+    "id": "gate-v1",
+    "min_accuracy": 0.8,
+    "min_class_recall": 0.5,
+    "required_invalid_rejection": 1.0,
+    "examples_per_class": 4,
+    "invalid_cases": 4
+  },
+  "report_sha256": "52a55c602ed493a7261fc61c376dce44b9933731ec756c5a59deecc6364272e0",
+  "job": "4ab277c4ad00441c86cb5ddecc99548d"
+}

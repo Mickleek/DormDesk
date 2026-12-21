@@ -1,0 +1,97 @@
+{
+  "dag": "dormdesk_release",
+  "airflow": "2.10.5",
+  "python_airflow": "3.12.14",
+  "system": "Windows",
+  "mode": "dag.test()",
+  "downstream": {
+    "prepare": [
+      "evaluate"
+    ],
+    "evaluate": [
+      "validate"
+    ],
+    "validate": [
+      "publish"
+    ],
+    "publish": []
+  },
+  "runs": [
+    {
+      "run_id": "manual__2026-12-21T17:07:06.183432+00:00",
+      "state": "success",
+      "variant": "candidate",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "success",
+        "publish": "success"
+      },
+      "job": "736463b84e884f369209fdae6111a478",
+      "published": true,
+      "gate": {
+        "accuracy": true,
+        "recall": true,
+        "invalid": true
+      },
+      "active_job": "736463b84e884f369209fdae6111a478",
+      "accuracy": 0.8125,
+      "model_sha256": "d96e4efb4328371dcdb7668b6bfc9c5b801f3cd8e7cd205a6b1ca11893c2a566",
+      "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+      "code_revision": "151bb58e2bef87291105c43efa0a6c6b8085a47f",
+      "python_ml": "3.13.5",
+      "report_sha256": "0e6d925650843d73ba658a7e3989f30c845130a41db449fd483a8370df31f404"
+    },
+    {
+      "run_id": "manual__2026-12-21T17:07:46.194987+00:00",
+      "state": "failed",
+      "variant": "baseline",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "failed",
+        "publish": "upstream_failed"
+      },
+      "job": "4b50c02be9254605a12e0db74533abda",
+      "published": false,
+      "gate": {
+        "accuracy": false,
+        "recall": false,
+        "invalid": true
+      },
+      "active_job": "736463b84e884f369209fdae6111a478",
+      "accuracy": 0.5,
+      "model_sha256": "59c3d36bc0dbcfdda9609bc76a2ee372ab075e6b8e20b39f9e0f2a53127d3fff",
+      "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+      "code_revision": "151bb58e2bef87291105c43efa0a6c6b8085a47f",
+      "python_ml": "3.13.5",
+      "report_sha256": "d84a78d9f2fb4ea96dc83c19c300c2c81fbdbf0ffc64ac7d43e3d0e2c5cf7106"
+    },
+    {
+      "run_id": "manual__2026-12-21T17:08:03.651463+00:00",
+      "state": "success",
+      "variant": "candidate",
+      "tasks": {
+        "prepare": "success",
+        "evaluate": "success",
+        "validate": "success",
+        "publish": "success"
+      },
+      "job": "9a8bb4b92a854b1baea75493d2faa67a",
+      "published": true,
+      "gate": {
+        "accuracy": true,
+        "recall": true,
+        "invalid": true
+      },
+      "active_job": "9a8bb4b92a854b1baea75493d2faa67a",
+      "accuracy": 0.8125,
+      "model_sha256": "d96e4efb4328371dcdb7668b6bfc9c5b801f3cd8e7cd205a6b1ca11893c2a566",
+      "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+      "code_revision": "151bb58e2bef87291105c43efa0a6c6b8085a47f",
+      "python_ml": "3.13.5",
+      "report_sha256": "39de09e7578cd53784e217a179a484959c26886b1db41579b485fe4f79d16384"
+    }
+  ],
+  "repeat_verified": true
+}

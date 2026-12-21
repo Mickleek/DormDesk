@@ -1,0 +1,8 @@
+api OK
+CLI smoke {'category': 'plumbing', 'score': 0.776645, 'version': '1.1.0', 'request_id': '5d33e9ec66db47028f0906addc8dce93'}
+mlui OK
+registry [{'alias': 'candidate', 'version': '2'}, {'alias': 'previous', 'version': '1'}]
+runs 3
+858bdee0254841ec94619775814c3b27 FINISHED
+f7c5ed78f5f9442d852b61e884895f4a FINISHED
+3d18f7d921ce43da850a180d0a41b4b2 FINISHED

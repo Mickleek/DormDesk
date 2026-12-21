@@ -1,0 +1,87 @@
+{
+  "system": "Windows",
+  "mode": "isolated venv, requirements-api.txt, no Docker engine",
+  "checks": [
+    {
+      "health": {
+        "status": "ok",
+        "version": "1.1.0"
+      },
+      "version": {
+        "variant": "candidate",
+        "version": "1.1.0",
+        "job": "7a4429ad68f8431c99fed5dc7b6064f1",
+        "features": "chars-v2",
+        "model_sha256": "d96e4efb4328371dcdb7668b6bfc9c5b801f3cd8e7cd205a6b1ca11893c2a566",
+        "code_revision": "151bb58e2bef87291105c43efa0a6c6b8085a47f",
+        "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+        "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+        "accuracy": 0.8125,
+        "mlflow_run_id": null,
+        "registry_version": null
+      },
+      "predict": {
+        "category": "plumbing",
+        "score": 0.776645,
+        "version": "1.1.0",
+        "request_id": "b058c10ea1cd4d34a1a1ef5ec4f68124"
+      },
+      "empty_status": 422,
+      "empty_request_id": "d70df003666848128dd9393c83e862ac"
+    },
+    {
+      "health": {
+        "status": "ok",
+        "version": "1.0.0"
+      },
+      "version": {
+        "variant": "previous",
+        "version": "1.0.0",
+        "job": "7105eee0e8c54679bf3dac23c76ae8b8",
+        "features": "chars-v1",
+        "model_sha256": "d5de32fe1fb936144ec4515c644399e490a6fb141ab32bfa9cb2156da38fa2be",
+        "code_revision": "151bb58e2bef87291105c43efa0a6c6b8085a47f",
+        "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+        "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+        "accuracy": 0.8125,
+        "mlflow_run_id": null,
+        "registry_version": null
+      },
+      "predict": {
+        "category": "plumbing",
+        "score": 0.646257,
+        "version": "1.0.0",
+        "request_id": "a8334035b91a4bb9a8bd4b388cd27043"
+      },
+      "empty_status": 422,
+      "empty_request_id": "62eb612de75e455586ab503ec8933f21"
+    },
+    {
+      "health": {
+        "status": "ok",
+        "version": "1.1.0"
+      },
+      "version": {
+        "variant": "candidate",
+        "version": "1.1.0",
+        "job": "7a4429ad68f8431c99fed5dc7b6064f1",
+        "features": "chars-v2",
+        "model_sha256": "d96e4efb4328371dcdb7668b6bfc9c5b801f3cd8e7cd205a6b1ca11893c2a566",
+        "code_revision": "151bb58e2bef87291105c43efa0a6c6b8085a47f",
+        "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+        "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+        "accuracy": 0.8125,
+        "mlflow_run_id": null,
+        "registry_version": null
+      },
+      "predict": {
+        "category": "plumbing",
+        "score": 0.776645,
+        "version": "1.1.0",
+        "request_id": "3e4aab279b4d463f8c121ac1b861b791"
+      },
+      "empty_status": 422,
+      "empty_request_id": "08970c110b44403e8bfebb3e6700454f"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "http": "Uvicorn / 127.0.0.1",
+  "smoke": [
+    {
+      "health": {
+        "status": "ok",
+        "version": "1.1.0"
+      },
+      "version": {
+        "variant": "candidate",
+        "version": "1.1.0",
+        "job": "5e8861d09a4c4c23a2291b1ba566755f",
+        "features": "chars-v2",
+        "model_sha256": "d96e4efb4328371dcdb7668b6bfc9c5b801f3cd8e7cd205a6b1ca11893c2a566",
+        "code_revision": "151bb58e2bef87291105c43efa0a6c6b8085a47f",
+        "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+        "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+        "accuracy": 0.8125,
+        "mlflow_run_id": "858bdee0254841ec94619775814c3b27",
+        "registry_version": "2"
+      },
+      "predict": {
+        "category": "plumbing",
+        "score": 0.776645,
+        "version": "1.1.0",
+        "request_id": "373917b1b5b7489b8388a1ea26902eac"
+      },
+      "empty_status": 422,
+      "empty_request_id": "6432836d8bae4a63a29da8050095eba4"
+    },
+    {
+      "health": {
+        "status": "ok",
+        "version": "1.0.0"
+      },
+      "version": {
+        "variant": "previous",
+        "version": "1.0.0",
+        "job": "4ab277c4ad00441c86cb5ddecc99548d",
+        "features": "chars-v1",
+        "model_sha256": "d5de32fe1fb936144ec4515c644399e490a6fb141ab32bfa9cb2156da38fa2be",
+        "code_revision": "151bb58e2bef87291105c43efa0a6c6b8085a47f",
+        "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+        "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+        "accuracy": 0.8125,
+        "mlflow_run_id": "f7c5ed78f5f9442d852b61e884895f4a",
+        "registry_version": "1"
+      },
+      "predict": {
+        "category": "plumbing",
+        "score": 0.646257,
+        "version": "1.0.0",
+        "request_id": "a3e1b075934644a4bbc408667ad68384"
+      },
+      "empty_status": 422,
+      "empty_request_id": "d945c1f828f24a608691ffef4feb6da2"
+    },
+    {
+      "health": {
+        "status": "ok",
+        "version": "1.1.0"
+      },
+      "version": {
+        "variant": "candidate",
+        "version": "1.1.0",
+        "job": "5e8861d09a4c4c23a2291b1ba566755f",
+        "features": "chars-v2",
+        "model_sha256": "d96e4efb4328371dcdb7668b6bfc9c5b801f3cd8e7cd205a6b1ca11893c2a566",
+        "code_revision": "151bb58e2bef87291105c43efa0a6c6b8085a47f",
+        "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+        "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+        "accuracy": 0.8125,
+        "mlflow_run_id": "858bdee0254841ec94619775814c3b27",
+        "registry_version": "2"
+      },
+      "predict": {
+        "category": "plumbing",
+        "score": 0.776645,
+        "version": "1.1.0",
+        "request_id": "29559d77393546f48f377805a0babcdf"
+      },
+      "empty_status": 422,
+      "empty_request_id": "7dc75cae7817493f8851d6ed50139a09"
+    }
+  ],
+  "summary": {
+    "requests": 54,
+    "predict": 48,
+    "successful": 43,
+    "http_status": {
+      "200": 49,
+      "422": 4,
+      "413": 1
+    },
+    "client_errors": 5,
+    "server_errors": 0,
+    "successful_input_bytes": {
+      "mean": 66.395,
+      "p50": 69,
+      "p95": 99,
+      "max": 99
+    },
+    "predict_ms": {
+      "mean": 2.382,
+      "p50": 2.261,
+      "p95": 3.234,
+      "max": 3.548
+    },
+    "inference_ms": {
+      "mean": 0.897,
+      "p50": 0.834,
+      "p95": 1.301,
+      "max": 1.369
+    }
+  },
+  "candidate_before_rollback": {
+    "requests": 46,
+    "predict": 44,
+    "successful": 41,
+    "http_status": {
+      "200": 43,
+      "422": 2,
+      "413": 1
+    },
+    "client_errors": 3,
+    "server_errors": 0,
+    "successful_input_bytes": {
+      "mean": 67.244,
+      "p50": 69,
+      "p95": 99,
+      "max": 99
+    },
+    "predict_ms": {
+      "mean": 2.371,
+      "p50": 2.261,
+      "p95": 3.234,
+      "max": 3.548
+    },
+    "inference_ms": {
+      "mean": 0.893,
+      "p50": 0.814,
+      "p95": 1.301,
+      "max": 1.369
+    }
+  },
+  "windows": {
+    "regular": {
+      "n": 20,
+      "correct": 20,
+      "accuracy": 1.0,
+      "action": "ok"
+    },
+    "shift": {
+      "n": 20,
+      "correct": 11,
+      "accuracy": 0.55,
+      "action": "investigate"
+    }
+  }
+}
