@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!requirements-api.txt
+!requirements-model.txt
+!data/
+!data/train_v1.csv
+!eval/
+!eval/cases_v1.jsonl
+!eval/policy_v1.json
+!app/
+!app/*.py
+!pipeline/
+!pipeline/*.py
