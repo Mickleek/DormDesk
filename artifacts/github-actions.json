@@ -1,0 +1,206 @@
+{
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-12-21T17:34:42Z",
+    "event": "push",
+    "head_branch": "main",
+    "head_sha": "c4e730d876f62eca3aa570908f42672a769a0283",
+    "html_url": "https://github.com/Mickleek/DormDesk/actions/runs/50859325906",
+    "id": 50859325906,
+    "name": "DormDesk CI",
+    "path": ".github/workflows/ci.yml",
+    "run_attempt": 1,
+    "run_number": 1,
+    "status": "completed",
+    "updated_at": "2026-12-21T17:36:05Z"
+  },
+  "job": {
+    "completed_at": "2026-12-21T17:36:05Z",
+    "conclusion": "success",
+    "html_url": "https://github.com/Mickleek/DormDesk/actions/runs/50859325906/job/156976665256",
+    "id": 156976665256,
+    "labels": [
+      "ubuntu-latest"
+    ],
+    "name": "verify",
+    "started_at": "2026-12-21T17:34:49Z",
+    "status": "completed",
+    "steps": [
+      {
+        "conclusion": "success",
+        "name": "Set up job",
+        "number": 1
+      },
+      {
+        "conclusion": "success",
+        "name": "Run actions/checkout@v4",
+        "number": 2
+      },
+      {
+        "conclusion": "success",
+        "name": "Run actions/setup-python@v5",
+        "number": 3
+      },
+      {
+        "conclusion": "success",
+        "name": "Run python -m pip install -r requirements.txt",
+        "number": 4
+      },
+      {
+        "conclusion": "success",
+        "name": "Run python -m pytest -q",
+        "number": 5
+      },
+      {
+        "conclusion": "success",
+        "name": "Expect exit code 2 for the blocked model",
+        "number": 6
+      },
+      {
+        "conclusion": "success",
+        "name": "Run python -m pipeline run --variant previous",
+        "number": 7
+      },
+      {
+        "conclusion": "success",
+        "name": "Release gate",
+        "number": 8
+      },
+      {
+        "conclusion": "success",
+        "name": "Run python -m scripts.demo",
+        "number": 9
+      },
+      {
+        "conclusion": "success",
+        "name": "Docker build, smoke and rollback",
+        "number": 10
+      },
+      {
+        "conclusion": "success",
+        "name": "Run actions/upload-artifact@v4",
+        "number": 11
+      },
+      {
+        "conclusion": "success",
+        "name": "Post Run actions/setup-python@v5",
+        "number": 21
+      },
+      {
+        "conclusion": "success",
+        "name": "Post Run actions/checkout@v4",
+        "number": 22
+      },
+      {
+        "conclusion": "success",
+        "name": "Complete job",
+        "number": 23
+      }
+    ]
+  },
+  "log_excerpt": [
+    "2026-12-21T17:35:14.9675671Z 22 passed in 0.94s",
+    "2026-12-21T17:35:15.4913022Z baseline 834e048638344738b6f237d78aa4ad7f: 8/16, accuracy=0.5000, macro-F1=0.4929, BLOCK",
+    "2026-12-21T17:35:15.9845978Z previous 22decc1ca28f4fcb988f602a2ff4bd19: 13/16, accuracy=0.8125, macro-F1=0.8161, PASS",
+    "2026-12-21T17:35:16.4935953Z candidate f50342dbd53a4df0bedab0e8e2898fff: 13/16, accuracy=0.8125, macro-F1=0.8161, PASS"
+  ],
+  "artifact": {
+    "created_at": "2026-12-21T17:35:59Z",
+    "digest": "sha256:9ed40bf224813f1e6169a27503e248b227f54bc1e3aea66cc046f8d80b48e5b9",
+    "expired": false,
+    "expires_at": "2027-03-21T17:34:43Z",
+    "id": 17464080384,
+    "name": "docker-verification",
+    "size_in_bytes": 929
+  },
+  "docker": {
+    "server": "29.4.2",
+    "image": "sha256:7a0286d99b77e23492e14c06d539961f4948848ffc4c845dad5e77b0bda56525",
+    "tag": "dormdesk:1.1.0",
+    "code_revision": "c4e730d876f62eca3aa570908f42672a769a0283",
+    "timestamp": "2026-12-21T17:35:50.954560+00:00",
+    "checks": [
+      {
+        "health": {
+          "status": "ok",
+          "version": "1.1.0"
+        },
+        "version": {
+          "variant": "candidate",
+          "version": "1.1.0",
+          "job": "a1c37eb219e94783adb71dcba5e5c0e2",
+          "features": "chars-v2",
+          "model_sha256": "64081f9da528b314e26b77d6dd978d5fe611327a956b2afdbb6a01900012f7f5",
+          "code_revision": "c4e730d876f62eca3aa570908f42672a769a0283",
+          "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+          "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+          "accuracy": 0.8125,
+          "mlflow_run_id": null,
+          "registry_version": null
+        },
+        "predict": {
+          "category": "plumbing",
+          "score": 0.776645,
+          "version": "1.1.0",
+          "request_id": "d717b92acbf94a1a9c6ee6b1bc9ab891"
+        },
+        "empty_status": 422,
+        "empty_request_id": "b6ab8e9c9fda4dcaa88efbb87c1c7dbc"
+      },
+      {
+        "health": {
+          "status": "ok",
+          "version": "1.0.0"
+        },
+        "version": {
+          "variant": "previous",
+          "version": "1.0.0",
+          "job": "ccf04d92675e4aae9046064eae5f0385",
+          "features": "chars-v1",
+          "model_sha256": "f58527517413146b59a31e921513c7b37ad1f13d5ebb80252e9e3e47daf1ea29",
+          "code_revision": "c4e730d876f62eca3aa570908f42672a769a0283",
+          "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+          "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+          "accuracy": 0.8125,
+          "mlflow_run_id": null,
+          "registry_version": null
+        },
+        "predict": {
+          "category": "plumbing",
+          "score": 0.646257,
+          "version": "1.0.0",
+          "request_id": "47ac7312e1404a09a5278882b132201a"
+        },
+        "empty_status": 422,
+        "empty_request_id": "4569f2d0b88c428a885a59e0bf8c1a6e"
+      },
+      {
+        "health": {
+          "status": "ok",
+          "version": "1.1.0"
+        },
+        "version": {
+          "variant": "candidate",
+          "version": "1.1.0",
+          "job": "a1c37eb219e94783adb71dcba5e5c0e2",
+          "features": "chars-v2",
+          "model_sha256": "64081f9da528b314e26b77d6dd978d5fe611327a956b2afdbb6a01900012f7f5",
+          "code_revision": "c4e730d876f62eca3aa570908f42672a769a0283",
+          "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+          "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+          "accuracy": 0.8125,
+          "mlflow_run_id": null,
+          "registry_version": null
+        },
+        "predict": {
+          "category": "plumbing",
+          "score": 0.776645,
+          "version": "1.1.0",
+          "request_id": "1fa96252d25f40fcbd63952db9cbbc4b"
+        },
+        "empty_status": 422,
+        "empty_request_id": "c4784881f6dd437ab3c49e94d3084645"
+      }
+    ]
+  }
+}

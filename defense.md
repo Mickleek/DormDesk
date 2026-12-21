@@ -28,7 +28,7 @@
 
 В Swagger UI раскройте `POST /predict`, нажмите Try it out, введите `{"text":"Капает кран на кухне"}` и нажмите Execute. Покажите метку `plumbing`, версию и `request_id`. Затем отправьте `{"text":"   "}`. Ответ 422 возникает до вызова модели. В `GET /version` можно увидеть хеш и происхождение выпуска.
 
-Покажите [Dockerfile](Dockerfile) и [результат проверки контейнера](artifacts/docker.json). На машине с Docker Engine 29.1.3 один образ трижды прошёл HTTP-проверку с переключением версий. После теста контейнеры удаляются, образ остаётся во вкладке Images. [GitHub Actions](.github/workflows/ci.yml) настроен для запуска этих же проверок при публикации.
+Покажите [Dockerfile](Dockerfile) и [результат проверки контейнера](artifacts/docker.json). На машине с Docker Engine 29.1.3 один образ трижды прошёл HTTP-проверку с переключением версий. После теста контейнеры удаляются, образ остаётся во вкладке Images. Откройте [успешный запуск GitHub Actions](https://github.com/Mickleek/DormDesk/actions/runs/50859325906) и раскройте шаг Docker build, smoke and rollback. Для показа без сети есть [локальный отчёт CI](artifacts/github-actions.json).
 
 ## 4:20–5:00. Как заметить проблему
 

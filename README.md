@@ -1,5 +1,7 @@
 # DormDesk — распределение заявок общежития
 
+[![DormDesk CI](https://github.com/Mickleek/DormDesk/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mickleek/DormDesk/actions/workflows/ci.yml)
+
 Диспетчер получает короткое сообщение на русском и выбирает электрика, сантехника, сетевого администратора или мастера по мебели, окнам и дверям. Сервис предлагает одну службу и показывает оценку класса. Назначение подтверждает диспетчер. Вариант В, локальная ML-модель на CPU.
 
 [Паспорт](project_passport.md) · [Сценарий защиты](defense.md) · [Правила разметки](eval/README.md) · [Код DAG](dags/dormdesk.py)
@@ -16,11 +18,21 @@
 
 У всех версий 4 отказа из 4 невалидных входов. Их не включаем в accuracy. До обучения в коммите `566f340` зафиксированы [порог выпуска](eval/policy_v1.json) и разделение наборов. На 16 валидных заявках допускаем максимум три ошибки, recall каждой службы должен быть не ниже 50%. Выбор 1.1.0 при равенстве с 1.0.0 объясняется чуть меньшим локальным файлом. Превосходство над резервом по точности не установлено.
 
-Локально проверены обучение, блокировка, MLflow, Airflow через `dag.test()`, HTTP, откат и [22 теста](artifacts/pytest.txt). В [журнале](artifacts/requests.jsonl) 54 запроса. [Проверка Docker](artifacts/docker.json) прошла для всех трёх запусков, включая откат. Удалённый CI настроен, запуск в GitHub не выполнялся.
+Локально проверены обучение, блокировка, MLflow, Airflow через `dag.test()`, HTTP, откат и [22 теста](artifacts/pytest.txt). В [журнале](artifacts/requests.jsonl) 54 запроса. [Проверка Docker](artifacts/docker.json) прошла для всех трёх запусков, включая откат.
+
+В [первом запуске GitHub Actions](https://github.com/Mickleek/DormDesk/actions/runs/50859325906) на Ubuntu прошли 22 теста. Проверка заблокировала baseline с кодом 2, допустила обе рабочие версии и подтвердила откат в Docker. [Протокол CI](artifacts/github-actions.json) содержит результаты шагов и ответы контейнера.
 
 ## 1. Получение кода и установка
 
-Архив содержит готовый каталог `DormDesk` и рядом `DormDesk.bundle` с историей Git. Можно работать сразу в каталоге. Чтобы проверить именно чистое клонирование, из папки с bundle выполните
+Для клонирования [приватного репозитория](https://github.com/Mickleek/DormDesk) нужен доступ с вашего аккаунта GitHub.
+
+```powershell
+git clone https://github.com/Mickleek/DormDesk.git
+cd DormDesk
+python -m scripts.proof check
+```
+
+Для автономной проверки в архиве есть готовый каталог `DormDesk` и файл `DormDesk.bundle` с историей Git. Можно работать сразу в каталоге. Для чистого клонирования из папки с bundle выполните
 
 ```powershell
 git clone DormDesk.bundle DormDesk-clean
@@ -189,7 +201,7 @@ docker run --rm --cpus=1 --memory=512m -p 127.0.0.1:8000:8000 -e MODEL_VARIANT=c
 
 Проверьте `python -m scripts.smoke` во втором окне. Для отката остановите контейнер, повторите `docker run` с `MODEL_VARIANT=previous` и выполните `python -m scripts.smoke --variant previous`. При сборке обе версии заново обучаются с тем же набором и проходят проверку. SQLite, MLflow и учебные логи внутрь образа не копируются. Docker-образ получает самостоятельные версии выпусков без ID локальной базы.
 
-[GitHub Actions](.github/workflows/ci.yml) запускается при push, pull request и вручную через Actions → DormDesk CI → Run workflow после размещения репозитория в GitHub. Шаги проверяют pytest, код 2 для baseline, обе проходящие версии, HTTP-демонстрацию и сборку Docker с откатом. Протокол контейнера прикладывается к CI. Секреты и внешняя модель не нужны.
+[Workflow](.github/workflows/ci.yml) запускается при push, pull request и вручную со страницы [Actions → DormDesk CI](https://github.com/Mickleek/DormDesk/actions/workflows/ci.yml) по кнопке Run workflow. Сначала проверяются сохранённые отчёты, затем запускаются pytest, проверка кода 2 для baseline, обе проходящие версии, HTTP-демонстрация и сборка Docker с откатом. Скачайте `docker-verification` в разделе Artifacts нужного запуска, чтобы увидеть его собственный протокол контейнера. Секреты и внешняя модель не нужны.
 
 ## Диагностика и ограничения
 
