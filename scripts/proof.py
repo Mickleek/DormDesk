@@ -115,8 +115,17 @@ def check(src):
         assert docker["tag"] == "dormdesk:1.1.0"
         assert [s["version"]["variant"] for s in docker["checks"]] == [
             "candidate", "previous", "candidate"]
-        assert all(s["health"]["status"] == "ok" and s["predict"]["category"] == "plumbing"
-                   for s in docker["checks"])
+        assert docker["image"].startswith("sha256:") and len(docker["image"]) == 71
+        assert docker["checks"][0]["version"] == docker["checks"][2]["version"]
+        for shot in docker["checks"]:
+            meta = shot["version"]
+            ref = models[meta["variant"]]
+            assert meta["train_sha256"] == digest(TRAIN) and meta["eval_sha256"] == digest(EVAL)
+            assert meta["accuracy"] == ref["metrics"]["accuracy"]
+            assert meta["code_revision"] == docker["code_revision"]
+            assert meta["version"] == shot["predict"]["version"] == ref["params"]["version"]
+            assert shot["health"]["status"] == "ok" and shot["predict"]["category"] == "plumbing"
+            assert shot["empty_status"] == 422 and shot["predict"]["request_id"]
         print("Docker smoke record OK")
     else:
         print("Docker smoke record not present")

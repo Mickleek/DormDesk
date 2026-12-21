@@ -65,7 +65,9 @@ Airflow 2.10.5, отдельный Python 3.12.14, [DAG dormdesk_release](dags/d
 
 FastAPI 0.116.1, Uvicorn 0.35.0. `POST /predict` возвращает категорию, оценку, версию и `request_id`. `GET /health` и `GET /version` проверяют готовность и сведения о выпуске. [22 теста прошли](artifacts/pytest.txt). [Локальный HTTP-тест](artifacts/http-check.txt) подтвердил доступность API и трёх runs MLflow. [Протокол сервиса](artifacts/service.json) содержит результаты последовательности 1.1.0 → 1.0.0 → 1.1.0.
 
-**Граница проверки.** [Dockerfile](Dockerfile) и [сценарий проверки](scripts/docker_check.py) подготовлены для `dormdesk:1.1.0`. Доступ к каналу Docker Engine был отклонён. Сборка образа и запуск контейнера не подтверждены. В [чистом Python-окружении только с зависимостями API](artifacts/api-only.json) проверены обучение, три старта сервиса и откат. Для проверки контейнера есть `python -m scripts.docker_check`. [GitHub Actions](.github/workflows/ci.yml) настроен, удалённого запуска не было.
+**Docker.** На Docker Engine 29.1.3 из commit `0b2ad93` собран образ `dormdesk:1.1.0` с ID `sha256:3e8ee564a12687600cbdc991f26d96a6052483c7d856b95d7f95e202bceba06a`. [Протокол контейнера](artifacts/docker.json) подтверждает три старта, включая откат. Во всех трёх проверках сервис сообщил `ok`, направил заявку о кране сантехнику и вернул 422 на пустой ввод. Образ обучает модели внутри Linux. Хеши сериализованных файлов Linux и Windows различаются, хеши train и eval, accuracy и контрольные ответы совпадают.
+
+Повторная проверка — `python -m scripts.docker_check`. [Локальная проверка только с пакетами API](artifacts/api-only.json) проведена отдельно. [GitHub Actions](.github/workflows/ci.yml) настроен, удалённого запуска не было.
 
 При сбое остановить сервис, выбрать `MODEL_VARIANT=previous`, запустить снова и выполнить `python -m scripts.smoke --variant previous`. Проверить 1.0.0, HTTP 200, метку `plumbing` и отказ 422 на пустой строке. Возврат на `candidate` выполняется аналогично.
 

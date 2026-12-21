@@ -1,0 +1,90 @@
+{
+  "server": "29.1.3",
+  "image": "sha256:3e8ee564a12687600cbdc991f26d96a6052483c7d856b95d7f95e202bceba06a",
+  "tag": "dormdesk:1.1.0",
+  "code_revision": "0b2ad93d7a73044d3f21bf4fb5576a155b6c4d51",
+  "timestamp": "2026-12-21T17:20:36.773763+00:00",
+  "checks": [
+    {
+      "health": {
+        "status": "ok",
+        "version": "1.1.0"
+      },
+      "version": {
+        "variant": "candidate",
+        "version": "1.1.0",
+        "job": "973a63a34fa94be1b5f198f2d8bf87ef",
+        "features": "chars-v2",
+        "model_sha256": "305f9d9a6a245b76fc668edacb3ac080ca2e25be53f05c09c98a01e3464231ef",
+        "code_revision": "0b2ad93d7a73044d3f21bf4fb5576a155b6c4d51",
+        "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+        "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+        "accuracy": 0.8125,
+        "mlflow_run_id": null,
+        "registry_version": null
+      },
+      "predict": {
+        "category": "plumbing",
+        "score": 0.776645,
+        "version": "1.1.0",
+        "request_id": "f59b3669d6b448f7886854ab1ba5cfdb"
+      },
+      "empty_status": 422,
+      "empty_request_id": "7231d9ec087345878bf11bbbb1f0a989"
+    },
+    {
+      "health": {
+        "status": "ok",
+        "version": "1.0.0"
+      },
+      "version": {
+        "variant": "previous",
+        "version": "1.0.0",
+        "job": "f39720cbe4314a7d89ccd96068764da1",
+        "features": "chars-v1",
+        "model_sha256": "b3cb96021cd8877827a017aa200a3918558188700a665df6fda1eb2ddb70e612",
+        "code_revision": "0b2ad93d7a73044d3f21bf4fb5576a155b6c4d51",
+        "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+        "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+        "accuracy": 0.8125,
+        "mlflow_run_id": null,
+        "registry_version": null
+      },
+      "predict": {
+        "category": "plumbing",
+        "score": 0.646257,
+        "version": "1.0.0",
+        "request_id": "cb11e7edddbc40e1b979023bc08c0ed2"
+      },
+      "empty_status": 422,
+      "empty_request_id": "4da4969c823a40bea1e79f462f7491ea"
+    },
+    {
+      "health": {
+        "status": "ok",
+        "version": "1.1.0"
+      },
+      "version": {
+        "variant": "candidate",
+        "version": "1.1.0",
+        "job": "973a63a34fa94be1b5f198f2d8bf87ef",
+        "features": "chars-v2",
+        "model_sha256": "305f9d9a6a245b76fc668edacb3ac080ca2e25be53f05c09c98a01e3464231ef",
+        "code_revision": "0b2ad93d7a73044d3f21bf4fb5576a155b6c4d51",
+        "eval_sha256": "5c09c01f8a018244c887125b7bab3749119f80118c834e82992e126c256b491e",
+        "train_sha256": "c8b432dccbf4446dfe3fb743fbad72f1b0c56f7e07457cff3cc219ff3df375ef",
+        "accuracy": 0.8125,
+        "mlflow_run_id": null,
+        "registry_version": null
+      },
+      "predict": {
+        "category": "plumbing",
+        "score": 0.776645,
+        "version": "1.1.0",
+        "request_id": "1c81489e9a5248b3876c998a9f0be116"
+      },
+      "empty_status": 422,
+      "empty_request_id": "50d43d28091341209e4f723fa741a194"
+    }
+  ]
+}
