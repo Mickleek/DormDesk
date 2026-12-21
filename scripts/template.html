@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>DormDesk — распределение заявок общежития</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6f7;--paper:#fff;--ink:#172e36;--muted:#51656d;--rule:#d8e1e3;--accent:#00725e;--soft:#e1f4ec;--warn:#a24022;--warnbg:#fff0e8;--base:#5777a2;--line:#e9eef1;--shadow:0 12px 40px #15354207}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 "Segoe UI",Arial,sans-serif}
+main,header,footer{width:min(calc(100% - 48px),1040px);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0 18px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:700;letter-spacing:-.6px}
+.brand svg{height:34px;width:34px;color:var(--accent)}
+.small,small,footer{font-size:14px;color:var(--muted)}
+.offline{display:flex;align-items:center;gap:8px}.offline:before{content:"";width:8px;height:8px;background:var(--accent);border-radius:100%}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,44px);line-height:1.13;letter-spacing:-1.3px;font-weight:680}
+h2{font-size:24px;line-height:1.25;letter-spacing:-.55px}
+h3{font-size:16px;font-weight:600}
+.hero{margin:34px 0 23px}.hero p{margin-top:11px;max-width:760px;color:var(--muted);font-size:17px}
+.panel{padding:26px 30px;background:var(--paper);border:1px solid var(--rule);border-radius:18px;box-shadow:var(--shadow)}
+fieldset{padding:0;margin:0;border:0;min-width:0}label{font-weight:600}
+textarea,button,select{font:inherit;color:inherit}
+textarea,select{background:var(--paper);border:1px solid var(--rule);border-radius:9px}
+textarea{width:100%;margin:9px 0 11px;resize:vertical;min-height:78px;font-size:18px;line-height:1.42;display:block;padding:13px 15px;border-color:var(--muted)}
+select{padding:9px 12px;max-width:100%;font-size:15px}
+button{border:1px solid var(--rule);background:var(--paper);border-radius:7px;padding:7px 12px;font-size:14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
+button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+:is(button,select,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#examples{display:flex;flex-wrap:wrap;gap:7px}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:42px;margin:26px 0 18px}
+.model{min-width:0}
+.overline{font-size:13px;letter-spacing:.55px;text-transform:uppercase;font-weight:650;color:var(--muted)}
+.winner{font-size:24px;font-weight:650;letter-spacing:-.4px;margin:3px 0 15px}
+.model:last-child .winner,.ok{color:var(--accent)}
+.bar{display:grid;grid-template-columns:104px 1fr 54px;gap:12px;align-items:center;margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}
+.track{height:10px;background:var(--line);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--base);border-radius:3px}
+.model:last-child .fill{background:var(--accent)}
+.value{text-align:right}
+#hint{font-size:15px;padding:11px 15px;border-radius:9px;margin:12px 0;color:var(--accent);background:var(--soft)}
+#hint.warn,.warn{color:var(--warn)}#hint.warn{background:var(--warnbg)}
+#hint:empty{display:none}
+.section{margin:36px 0 18px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-bottom:1px solid var(--rule);margin-bottom:20px;padding-bottom:22px}
+.metric strong{display:block;font-size:30px;font-weight:650;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.metric p{font-size:14px;color:var(--muted)}
+.tableWrap{margin:12px 0;overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%;text-align:left}
+th,td{border-bottom:1px solid var(--rule);padding:11px 8px;vertical-align:middle}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td:first-child,th:first-child{padding-left:0}td:last-child,th:last-child{padding-right:0}
+td:first-child{width:62px}td:nth-child(2){width:43%}
+td button{font-family:Consolas,monospace;font-size:14px;padding:7px 9px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:34px}.pair p{margin-top:7px;color:var(--muted);font-size:15px}
+details{margin-top:22px;border-top:1px solid var(--rule);padding-top:16px}summary{cursor:pointer;font-weight:600}
+details p{font-size:15px;margin-top:10px}
+footer{padding:28px 0 40px;font-size:13px}
+#count,code{font-variant-numeric:tabular-nums}
+@media(max-width:720px){
+main,header,footer{width:calc(100% - 28px)}header{padding:15px 0}
+.panel{padding:18px 16px}.hero{margin:24px 0 19px}
+.models,.pair{grid-template-columns:1fr;gap:22px}.metrics{gap:14px;grid-template-columns:1fr}
+.metric{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:5px}.metric p{grid-column:1/-1}
+.metric strong{font-size:23px}.winner{font-size:21px}.bar{grid-template-columns:97px 1fr 48px;gap:8px}
+table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:52px 1fr;border-bottom:1px solid var(--rule);padding:11px 0;gap:6px}
+td{display:block;padding:0;border:0}td:nth-child(2){width:auto}td:nth-child(n+3){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+td:nth-child(n+3):before{color:var(--muted)}td:nth-child(3):before{content:"Эталон"}td:nth-child(4):before{content:"По словам"}td:nth-child(5):before{content:"По фрагментам"}
+button{padding:9px 10px}.offline{font-size:12px}#count{font-size:13px}
+}
+@media(prefers-color-scheme:dark){
+:root{color-scheme:dark;--bg:#142128;--ink:#eef5f5;--paper:#1d2d34;--muted:#b3c5ca;--rule:#40525b;--accent:#76dcc2;--soft:#163f39;--base:#89acd6;--warn:#ffba94;--warnbg:#492f25;--line:#34464e}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="currentColor"/><g stroke="var(--paper)" stroke-width="2.3" stroke-linecap="round" fill="none"><path d="M8 28V12L18 7l10 5v16M15 28v-6h6v6M13 15h2m6 0h2"/></g></svg>DormDesk</div>
+ <span class="small offline">Локальная демонстрация</span>
+</header>
+<main>
+ <div class="hero">
+  <h1>Кому передать заявку?</h1>
+  <p>Две модели выбирают одну из четырёх служб общежития. Измените текст или выберите пример, чтобы сравнить их решения.</p>
+ </div>
+ <section class="panel" aria-label="Прогноз">
+  <div class="row"><label for="ticket">Заявка жильца</label><small id="count"></small></div>
+  <textarea id="ticket" rows="2" spellcheck="false" maxlength="300" placeholder="Например, в комнате пропал свет"></textarea>
+  <div id="examples" aria-label="Примеры"></div>
+  <div id="models" class="models" aria-live="polite"></div>
+  <div id="hint" role="status"></div>
+  <p class="small">Проценты показывают распределение оценок по классам. Даже при высокой оценке модель может ошибаться. Заявку подтверждает диспетчер.</p>
+ </section>
+ <div class="section"><h2>Проверка на 20 примерах</h2></div>
+ <section class="panel">
+  <div class="metrics">
+   <div class="metric"><h3>Модель по словам</h3><strong id="acc0"></strong><p id="stat0"></p></div>
+   <div class="metric"><h3>Модель по фрагментам слов</h3><strong class="ok" id="acc1"></strong><p id="stat1"></p></div>
+   <div class="metric"><h3>Невалидные запросы</h3><strong>4 из 4</strong><p>Отклонены до расчёта прогноза</p></div>
+  </div>
+  <div class="row"><h3>Сравнение с ручной разметкой</h3>
+   <select id="filter" aria-label="Выбор примеров">
+    <option value="errors">Ошибки новой модели</option><option value="fixed">Исправленные ошибки</option>
+    <option value="normal">Обычные заявки</option><option value="boundary">Неоднозначные заявки</option>
+    <option value="invalid">Невалидный ввод</option><option value="all">Все 20 примеров</option>
+   </select>
+  </div>
+  <div class="tableWrap"><table><thead><tr><th>Код</th><th>Заявка</th><th>Эталон</th><th>По словам</th><th>По фрагментам</th></tr></thead><tbody id="cases"></tbody></table></div>
+  <p class="small">Выберите код заявки для разбора выше. Для выпуска нужны минимум 13 верных ответов из 16, не менее 2 из 4 в каждой службе и все четыре отказа.</p>
+ </section>
+ <div class="section"><h2>Что произошло после выпуска</h2></div>
+ <section class="panel">
+  <div class="pair">
+   <div><h3>Смена состава заявок</h3><p>В учебном потоке из 20 обычных обращений модель направила верно все 20. Когда 12 заявок из 20 стали неоднозначными, точность снизилась до 55%. Это повторное воспроизведение примеров из проверки.</p></div>
+   <div><h3>Решение диспетчера</h3><p>При точности ниже 80% нужно проверить ошибки и сравнить обе версии на одинаковом потоке. Обе путают контекст с неисправностью. В таком случае заявки стоит проверять вручную и расширять обучающую выборку.</p></div>
+  </div>
+  <details><summary>Как устроен проект</summary><p>Обучение на 72 учебных фразах. Обе модели используют TF-IDF и логистическую регрессию. Первая учитывает целые слова, вторая — фрагменты длиной от 3 до 5 символов. Так модель узнаёт части знакомых слов с другими окончаниями.</p>
+   <p>MLflow хранит параметры и версии. Airflow выполняет подготовку, оценку, проверку и публикацию. В сервисе FastAPI можно переключиться с версии 1.1.0 на 1.0.0 и проверить прогноз повторно.</p>
+   <p>Эта страница рассчитывает прогнозы в браузере по экспортированным весам. Текст никуда не отправляется. Демонстрация работает отдельно от HTTP-сервиса и его журнала запросов.</p>
+   <p id="check"></p></details>
+ </section>
+</main>
+<footer><span>Учебный проект по жизненному циклу ML-моделей</span><span id="rev"></span></footer>
+<script>
+"use strict";
+const models=/*MODELS*/null;
+const title={network:'Сеть',plumbing:'Сантехник',power:'Электрик',repair:'Мастер',reject:'Отказ'};
+const examples={D03:'Засор в душе',D06:'Освещение',D08:'Роутер',D10:'Мебель',B03:'Две темы',X03:'Неверный ввод'};
+const notes={B01:'Розетка описывает место. Проблема в протекающем кране.',B02:'Вода есть, а света нет. Модель переоценила слова о воде и душевой.',B03:'Питание уже восстановлено. Остаётся проблема с сетью.',B04:'Шкафчик нуждается в ремонте. Упоминание раковины сбивает модель.'};
+const el=id=>document.getElementById(id);
+const fmt=x=>(100*x).toLocaleString('ru-RU',{maximumFractionDigits:2})+'%';
+const cases=models[1].cases;
+const field=el('ticket');
+models.forEach(m=>m.index=new Map(m.terms.map((t,i)=>[t,i])));
+function predict(m,raw){
+ if(typeof raw!=='string'||Array.from(raw).length>300||/[<>\p{C}]/u.test(raw)||!/[а-яёa-z]/i.test(raw))return {label:'reject'};
+ const text=raw.toLowerCase().replaceAll('ё','е').trim().replace(/\s+/gu,' ');
+ const tf=new Map();
+ function count(token){const i=m.index.get(token);if(i!==undefined)tf.set(i,1+(tf.get(i)||0))}
+ if(m.config.analyzer==='word'){
+  for(const token of text.match(/[\p{L}\p{N}_]{2,}/gu)||[])count(token);
+ }else{
+  const [a,b]=m.config.ngram_range;
+  for(const word of text.split(' ')){
+   const s=Array.from(' '+word+' ');
+   for(let n=a;n<=b;n++){
+    for(let i=0;i<=Math.max(0,s.length-n);i++)count(s.slice(i,i+n).join(''));
+    if(s.length<=n)break;
+   }
+  }
+ }
+ let norm=0;
+ for(const [i,n] of tf){const v=(1+Math.log(n))*m.idf[i];tf.set(i,v);norm+=v*v}
+ norm=Math.sqrt(norm)||1;
+ const scores=m.weights.map((row,j)=>{let sum=m.bias[j];for(const [i,v] of tf)sum+=row[i]*v/norm;return sum});
+ const exp=scores.map(x=>Math.exp(x-Math.max(...scores)));
+ const total=exp.reduce((a,b)=>a+b,0);
+ const probs=exp.map(x=>x/total);
+ return {label:m.labels[probs.indexOf(Math.max(...probs))],probs,known:tf.size};
+}
+function node(tag,cls,text){const out=document.createElement(tag);out.className=cls||'';out.textContent=text??'';return out}
+function update(selected){
+ const raw=selected?.id==='X04'?null:field.value;
+ const exact=selected||cases.find(r=>r.text===raw);
+ el('count').textContent=Array.from(field.value).length+' / 300';
+ for(const b of el('examples').children)b.setAttribute('aria-pressed',String(b.dataset.id===exact?.id));
+ const panel=el('models');panel.replaceChildren();
+ const predictions=models.map(m=>predict(m,raw));
+ const rejected=predictions[1].label==='reject';
+ panel.style.display=rejected?'none':'grid';
+ if(!rejected)models.forEach((m,j)=>{
+  const div=node('div','model'),p=predictions[j];
+  div.append(node('div','overline',(j?'Фрагменты слов':'Целые слова')+'   v'+m.config.version),
+             node('div','winner',title[p.label]));
+  m.labels.forEach((label,i)=>{
+   const row=node('div','bar'),track=node('div','track'),fill=node('div','fill');
+   fill.style.width=100*p.probs[i]+'%';track.append(fill);
+   row.append(node('div','',title[label]),track,node('span','value',fmt(p.probs[i])));div.append(row);
+  });
+  if(!p.known)div.append(node('p','small','Нет знакомых признаков. Решение ненадёжно.'));
+  panel.append(div);
+ });
+ const hint=el('hint');
+ hint.className=rejected||(exact&&!exact.correct)?'warn':'';
+ hint.textContent=rejected?'Запрос отклонён. Введите до 300 символов с буквами, без разметки и управляющих знаков.':
+  exact?('Эталон '+exact.id+' — '+title[exact.expected].toLowerCase()+'. '+(notes[exact.id]||'Улучшенная модель верно выбрала службу.')):
+  'Своя заявка. Эталонной метки нет, выбор службы нужно проверить.';
+}
+function selectCase(r){field.value=r.text??'';update(r)}
+function table(){
+ const filter=el('filter').value;
+ const tbody=el('cases');tbody.replaceChildren();
+ cases.forEach((r,i)=>{
+  const other=models[0].cases[i];
+  if(!(filter==='all'||filter===r.category||filter==='errors'&&!r.correct||filter==='fixed'&&r.correct&&!other.correct))return;
+  const row=node('tr'),btn=node('button','',r.id),cell=node('td');
+  btn.addEventListener('click',()=>{selectCase(r);field.focus();field.scrollIntoView({block:'center'})});
+  cell.append(btn);row.append(cell,node('td','',r.text===null?'null':r.text===''?'Пустая строка':!r.text.trim()?'Пробелы':r.text),node('td','',title[r.expected]));
+  for(const x of [other,r])row.append(node('td',x.correct?'ok':'warn',(x.correct?'✓ ':'✕ ')+title[x.prediction]));
+  tbody.append(row);
+ });
+}
+for(const [id,label] of Object.entries(examples)){
+ const b=node('button','',label);b.dataset.id=id;b.addEventListener('click',()=>selectCase(cases.find(x=>x.id===id)));
+ el('examples').append(b);
+}
+field.addEventListener('input',()=>update());el('filter').addEventListener('change',table);
+models.forEach((m,i)=>{
+ const v=m.metrics;
+ el('acc'+i).textContent=fmt(v.accuracy);
+ el('stat'+i).textContent=v.correct+' из '+v.n+' верно. '+(i?'Выпуск разрешён':'Выпуск заблокирован');
+});
+selectCase(cases[2]);table();
+const passed=models.every(m=>m.cases.every(r=>{const out=predict(m,r.text);return out.label===r.prediction&&(r.score===null||Math.abs(Math.max(...out.probs)-r.score)<0.000001)}));
+el('check').textContent=passed?'Все 40 результатов двух моделей совпали с контрольными ответами Python.':'Ошибка сопоставления с результатами Python.';
+el('rev').textContent='Версия 1.1.0  /  '+models[1].code.slice(0,8);
+</script>
+</body>
+</html>

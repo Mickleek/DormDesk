@@ -4,7 +4,6 @@ import json
 import os
 import platform
 import shutil
-import sys
 from importlib.metadata import version
 from pathlib import Path
 from uuid import uuid4

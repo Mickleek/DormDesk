@@ -1,3 +1,4 @@
 -r requirements-api.txt
 httpx==0.28.1
+anyio==4.10.0
 pytest==8.4.2

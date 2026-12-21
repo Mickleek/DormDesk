@@ -1,5 +1,4 @@
 """Сборка, выпуск, откат и возврат. Удаляются только запущенные здесь контейнеры."""
-import json
 import subprocess
 from datetime import datetime, timezone
 from uuid import uuid4

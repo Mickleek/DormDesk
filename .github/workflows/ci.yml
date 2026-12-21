@@ -1,0 +1,38 @@
+name: DormDesk CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Expect exit code 2 for the blocked model
+        shell: bash
+        run: |
+          code=0
+          python -m pipeline run --variant baseline || code=$?
+          test "$code" -eq 2
+      - run: python -m pipeline run --variant previous
+      - name: Release gate
+        run: python -m pipeline run --variant candidate
+      - run: python -m scripts.demo
+      - name: Docker build, smoke and rollback
+        run: python -m scripts.docker_check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docker-verification
+          path: artifacts/docker.json
+          if-no-files-found: error

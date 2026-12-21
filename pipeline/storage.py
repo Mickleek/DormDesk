@@ -40,6 +40,11 @@ def revision():
         return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
                                        stderr=subprocess.DEVNULL, text=True).strip()
     except (OSError, subprocess.CalledProcessError):
+        source = ROOT / "REVISION"
+        if source.is_file():
+            saved = source.read_text("utf-8").strip()
+            if re.fullmatch(r"[a-f0-9]{40}", saved):
+                return saved
         return "source-archive"
 
 
